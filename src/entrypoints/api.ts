@@ -3166,12 +3166,14 @@ export function createApiApp(deps: CreateApiAppDeps): {
       c.req.header('user-agent'),
       c.req.header('accept-language'),
     );
+    const nativeAcceptedEventIds: string[] = [];
     const acceptedCount = cloudTracking.acceptBrowserBatch(body, {
       userId: optionalAuth ? (optionalAuth.appUserId ?? optionalAuth.userId) : null,
       deviceId: typeof rawDeviceId === 'string' ? rawDeviceId : null,
       ...browserClient,
-    });
-    return c.json({ ok: true, accepted: acceptedCount > 0, acceptedCount }, 202);
+    }, nativeAcceptedEventIds);
+    return c.json({ ok: true, accepted: acceptedCount > 0, acceptedCount,
+      ...(browserClient.electron ? { nativeAcceptedEventIds } : {}) }, 202);
   });
   const trackingPreferencesPayload = () => {
     const enabled = cloudTracking.isEnabled();
