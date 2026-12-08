@@ -48,6 +48,7 @@ export interface BrowserBatchActor {
   readonly platform?: string | null;
   readonly os?: string | null;
   readonly locale?: string | null;
+  readonly electron?: boolean;
 }
 
 const LOCALE_HEADER_PATTERN = /^[A-Za-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$/;
@@ -55,7 +56,7 @@ const LOCALE_HEADER_PATTERN = /^[A-Za-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$/;
 export function parseBrowserClientHeaders(
   userAgent: string | null | undefined,
   acceptLanguage: string | null | undefined,
-): { platform?: string; os?: string; locale?: string } {
+): { platform?: string; os?: string; locale?: string; electron?: true } {
   const ua = typeof userAgent === 'string' ? userAgent : '';
   let platform: string | undefined;
   let osName: string | undefined;
@@ -86,6 +87,7 @@ export function parseBrowserClientHeaders(
     ...(platform ? { platform } : {}),
     ...(osName ? { os: osName } : {}),
     ...(locale ? { locale } : {}),
+    ...(/(?:^|\s)Electron\/[\d.]+(?:\s|$)/i.test(ua) ? { electron: true as const } : {}),
   };
 }
 
@@ -664,7 +666,7 @@ export function createCloudTracking(
       if (!studioTracker || !isPosthogActive()) return 0;
       const payloadObj =
         payload && typeof payload === 'object' && !Array.isArray(payload)
-          ? (payload as { events?: unknown; device_id?: unknown })
+          ? (payload as { events?: unknown; device_id?: unknown; client_type?: unknown })
           : null;
       const items = Array.isArray(payload)
         ? payload
@@ -680,8 +682,10 @@ export function createCloudTracking(
         typeof actor?.locale === 'string' && LOCALE_HEADER_PATTERN.test(actor.locale.trim())
           ? actor.locale.trim()
           : undefined;
+      // Client attribution is analytics metadata, not an authentication credential.
+      const desktop = actor?.electron === true && payloadObj?.client_type === 'desktop';
       const identityOverride: PosthogEventIdentity | null =
-        safeUserId || safeDeviceId || safePlatform || safeOs || safeLocale
+        safeUserId || safeDeviceId || safePlatform || safeOs || safeLocale || desktop
           ? {
               ...(safeUserId || safeDeviceId ? { distinct_id: safeUserId ?? safeDeviceId } : {}),
               ...(safeDeviceId ? { device_id: safeDeviceId, device_id_source: 'browser' as const } : {}),
@@ -689,6 +693,7 @@ export function createCloudTracking(
               ...(safePlatform ? { platform: safePlatform } : {}),
               ...(safeOs ? { os: safeOs } : {}),
               ...(safeLocale ? { locale: safeLocale } : {}),
+              ...(desktop ? { client_type: 'desktop' as const } : {}),
             }
           : null;
 

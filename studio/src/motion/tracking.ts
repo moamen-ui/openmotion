@@ -16,6 +16,7 @@ import {
 import {
   captureTracertEvent,
   configureTracert,
+  detectClientType,
   flushTracert,
   getTracertStatus,
   isTracertEnabled,
@@ -66,6 +67,7 @@ const tracking =
         enabled: false,
         isEnabled: () => !isDoNotTrackEnabled(),
         getDeviceId: () => getBrowserTrackingDeviceId(),
+        getClientType: detectClientType,
       })
     : createNoopBrowserTracker();
 
