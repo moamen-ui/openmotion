@@ -2,13 +2,13 @@
 
 <p align="center"><img src="readme/openmotion-logo.svg" width="420" alt="OpenMotion"></p>
 
-<p align="center"><strong>بديل مفتوح المصدر لـ Claude Motion و CapCut</strong></p>
+<p align="center"><strong>استوديو فيديو وكيلي مفتوح المصدر لإعادة إنشاء الفيديوهات وتحريرها</strong></p>
 
 <p align="center">
   <picture>
     <source type="image/webp" srcset="readme/capcut-claude-motion-cover.webp">
     <source media="(max-width: 600px)" srcset="https://releases.open-design.ai/open-motion/media/sha256/730e1d6235820d39ba8adde42810d1165377992136a3b20290ad5d504abb527b.jpg">
-    <img src="https://releases.open-design.ai/open-motion/media/sha256/730e1d6235820d39ba8adde42810d1165377992136a3b20290ad5d504abb527b.jpg" width="100%" alt="OpenMotion، بديل مفتوح المصدر لـ Claude Motion و CapCut. تظهر النسخة الأصلية لـ Dan Martell ونسخة OpenMotion المعاد إنشاؤها مع Riya جنبًا إلى جنب فوق الخط الزمني القابل للتحرير في Studio.">
+    <img src="https://releases.open-design.ai/open-motion/media/sha256/730e1d6235820d39ba8adde42810d1165377992136a3b20290ad5d504abb527b.jpg" width="100%" alt="OpenMotion، استوديو فيديو وكيلي مفتوح المصدر. تظهر النسخة الأصلية لـ Dan Martell ونسخة OpenMotion المعاد إنشاؤها مع Riya جنبًا إلى جنب فوق الخط الزمني القابل للتحرير في Studio.">
   </picture>
 </p>
 
@@ -39,7 +39,7 @@
 
 # OpenMotion
 
-OpenMotion هو استوديو **فيديو وكيلي متكامل** (**full-stack agentic video**) وبديل **مفتوح المصدر** لـ Claude Motion و CapCut. ارفع فيديو مرجعيًا، أو الصق رابط فيديو من وسائل التواصل، لـ **إعادة إنشائه بهوية علامتك التجارية (Brand Kit) ونصّك الخاص**.
+OpenMotion هو استوديو **فيديو وكيلي متكامل ومفتوح المصدر** (**full-stack agentic video**). ارفع فيديو مرجعيًا، أو الصق رابط فيديو من وسائل التواصل، لـ **إعادة إنشائه بهوية علامتك التجارية (Brand Kit) ونصّك الخاص**.
 
 - 🎬 **إعادة إنشاء فيديو متكاملة.** أنشئ الفيديو بكتابته بلغة HTML. يحلّل وكيلك الفيديو المرجعي، ويعيد بناء لقطاته وانتقالاتها، ويولّد الأصول الناقصة. عدّل التوقيت في Studio، وصدّر ملف MP4 من المشروع نفسه.
 - 🔑 **BYOA — Bring Your Own Agent. BYOK — Bring Your Own Keys.** OpenMotion مجاني ومفتوح المصدر. أعد إنشاء الفيديوهات عبر [وكيلك المحلي](#agent-wall) بمفاتيح API الخاصة بك. تشمل الوكلاء المدعومين Claude Code و Codex و WorkBuddy.
