@@ -1145,8 +1145,7 @@ describe('cloud tracking allowlist (shared PostHog & Tracert strict filtering)',
     // Budget raised from 45 for the three OpenGame Stage 1 action events (PRD S10),
     // to 48 for the two OpenGame Leaderboards events, to 50 for the two #supply alignment events
     // (game_search_result, game_action_result), and to 51 for webmcp_tool_finished.
-    // Three low-frequency native lifecycle events bring the explicit budget to 54.
-    assert.ok(CLOUD_ALLOWED_STUDIO_EVENTS.size <= 54);
+    assert.ok(CLOUD_ALLOWED_STUDIO_EVENTS.size <= 51);
     assert.equal(CLOUD_ALLOWED_STUDIO_EVENTS.has('webmcp_tool_finished'), true);
     assert.equal(CLOUD_BLOCKED_SURFACE_AREAS.has('template_card'), true);
   });
@@ -1367,6 +1366,7 @@ describe('cloud tracking allowlist (shared PostHog & Tracert strict filtering)',
       shell_version: '0.2.2-test.17', release_channel: 'test', outcome: 'ok', duration_ms: 42,
     });
     const payload = { client_type: 'desktop', events: [packet] };
+    assert.equal(CLOUD_ALLOWED_STUDIO_EVENTS.has(packet.event), false);
     assert.equal(tracker.acceptBrowserBatch(payload), 0);
     assert.equal(tracker.acceptBrowserBatch({ ...payload, events: [
       { ...packet, properties: { ...packet.properties, private_path: '/private' } },
