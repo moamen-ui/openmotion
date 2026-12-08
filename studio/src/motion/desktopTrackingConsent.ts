@@ -1,4 +1,5 @@
 import { HOST_CAPABILITIES, type UniversalHostBridge } from '../../../shared/desktop-contract.ts';
+import { getDesktopHostBridge } from '../utils/desktopHostBridge';
 import type { DesktopTelemetrySummary } from '../../../shared/desktop-telemetry.ts';
 
 let enabled: boolean | undefined;
@@ -6,8 +7,7 @@ let initialization: Promise<boolean> | undefined;
 let generation = 0;
 
 export function desktopTrackingBridge(): UniversalHostBridge | undefined {
-  const bridge = typeof window !== 'undefined' ? window.__OPENMOTION_HOST__ : undefined;
-  return bridge && typeof bridge.invoke === 'function' ? bridge : undefined;
+  return getDesktopHostBridge();
 }
 
 export function desktopTrackingBlocked(): boolean {

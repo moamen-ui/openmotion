@@ -29,7 +29,10 @@ it('keeps the project token out of browser packets and sends only explicitly inv
 });
 
 it('marks desktop bridge batches without sending arbitrary host metadata', async () => {
-  Object.defineProperty(window, '__OPENMOTION_HOST__', { configurable: true, value: {} });
+  Object.defineProperty(window, '__OPENMOTION_HOST__', { configurable: true, value: {
+      info: async () => ({}), capabilities: async () => [],
+      invoke: async () => ({ ok: true, data: { enabled: true } }), subscribe: () => () => {},
+    } });
   try {
     const fetcher = vi.fn(async (_url, _init?: RequestInit) => Response.json({ enabled: true }));
     vi.stubGlobal('fetch', fetcher);
@@ -44,6 +47,7 @@ it('marks desktop bridge batches without sending arbitrary host metadata', async
 
 it.each([false, true])('renders zero tracking traffic when desktop consent=%s and browser DNT applies', async enabled => {
   Object.defineProperty(window, '__OPENMOTION_HOST__', { configurable: true, value: {
+    info: async () => ({}), subscribe: () => () => {},
     invoke: vi.fn(async () => ({ ok: true, data: { enabled } })),
     capabilities: vi.fn(async () => []),
   } });
@@ -80,6 +84,7 @@ it('relays and acknowledges native packets only after the existing same-origin P
     return { ok: true, data: method === 'getSummary' ? { enabled: true } : method === 'getAnalytics' ? [packet] : {} };
   });
   Object.defineProperty(window, '__OPENMOTION_HOST__', { configurable: true, value: {
+    info: async () => ({}), subscribe: () => () => {},
     invoke,
     capabilities: async () => [{ name: 'telemetry', status: 'available', methods: ['getAnalytics', 'acknowledgeAnalytics'] }],
   } });
@@ -124,6 +129,7 @@ it('discards a pre-opt-out IPC reply even after collection is re-enabled', async
     return { ok: true, data: [] };
   });
   Object.defineProperty(window, '__OPENMOTION_HOST__', { configurable: true, value: {
+    info: async () => ({}), subscribe: () => () => {},
     invoke,
     capabilities: async () => [{ name: 'telemetry', status: 'available', methods: ['getAnalytics', 'acknowledgeAnalytics'] }],
   } });
@@ -152,6 +158,7 @@ it.each([true, false])('handles older desktop telemetry capabilities without byp
   const invoke = vi.fn(async () => readable
     ? { ok: true, data: { enabled: true } } : { ok: false });
   Object.defineProperty(window, '__OPENMOTION_HOST__', { configurable: true, value: {
+    info: async () => ({}), subscribe: () => () => {},
     invoke, capabilities: async () => [{ name: 'telemetry', status: 'available', methods: ['getSummary'] }],
   } });
   const fetcher = vi.fn(async () => Response.json({ enabled: true }));
